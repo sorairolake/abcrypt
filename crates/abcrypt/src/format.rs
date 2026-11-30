@@ -12,7 +12,7 @@ use blake2::{
     digest::{self, Mac, Output, OutputSizeUser, typenum::Unsigned},
 };
 use chacha20poly1305::{
-    AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce,
+    Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce, aead::Generate,
 };
 use rand::{RngExt, rngs::StdRng};
 
@@ -138,7 +138,7 @@ impl Header {
             let mut rng: StdRng = rand::make_rng();
             rng.random()
         };
-        let nonce = XChaCha20Poly1305::generate_nonce(StdRng::from_entropy());
+        let nonce = XNonce::generate();
         let mac = Blake2bMac512Output::default();
         Self {
             magic_number,
