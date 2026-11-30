@@ -63,3 +63,6 @@ line-ending = "lf"
 
 [tool.ty.rules]
 deprecated = "ignore"
+
+[tool.uv]
+exclude-newer = "7 days"
