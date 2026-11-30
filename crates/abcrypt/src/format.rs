@@ -134,10 +134,7 @@ impl Header {
         let argon2_type = argon2_type.into();
         let argon2_version = argon2_version.into();
         let params = params.into();
-        let salt = {
-            let mut rng: StdRng = rand::make_rng();
-            rng.random()
-        };
+        let salt = rand::make_rng::<StdRng>().random();
         let nonce = XNonce::generate();
         let mac = Blake2bMac512Output::default();
         Self {
