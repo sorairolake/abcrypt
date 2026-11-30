@@ -52,7 +52,7 @@ default-features = false
 features = ["getrandom", "std_rng"]
 
 [dependencies.serde]
-version = "1.0.228"
+version = "1.0.229"
 default-features = false
 features = ["derive"]
 optional = true
