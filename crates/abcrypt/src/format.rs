@@ -12,7 +12,7 @@ use blake2::{
     digest::{self, Mac, Output, OutputSizeUser, typenum::Unsigned},
 };
 use chacha20poly1305::{
-    Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce, aead::Generate,
+    AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce, aead::Generate,
 };
 use rand::{RngExt, rngs::StdRng};
 
