@@ -260,8 +260,8 @@ impl DerivedKey {
 
     /// Creates a new `DerivedKey`.
     pub fn new(dk: [u8; Self::SIZE]) -> Self {
-        let encrypt = *XChaCha20Poly1305Key::try_from(&dk[..32]).unwrap();
-        let mac = *Blake2bMac512Key::try_from(&dk[32..]).unwrap();
+        let encrypt = XChaCha20Poly1305Key::try_from(&dk[..32]).unwrap();
+        let mac = Blake2bMac512Key::try_from(&dk[32..]).unwrap();
         Self { encrypt, mac }
     }
 
