@@ -82,10 +82,10 @@ impl<'c> Decryptor<'c> {
             }
             let dk = DerivedKey::new(dk);
 
-            header.verify_mac(&dk.mac(), ciphertext[84..HEADER_SIZE].into())?;
+            header.verify_mac(&dk.mac(), ciphertext[84..HEADER_SIZE].try_into().unwrap())?;
             let (ciphertext, tag) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
-            let tag = *Tag::from_slice(tag);
+            let tag = *Tag::try_from(tag).unwrap();
             Ok(Self {
                 header,
                 dk,
