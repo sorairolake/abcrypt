@@ -198,7 +198,7 @@ impl<'m> Encryptor<'m> {
 
             let cipher = XChaCha20Poly1305::new(&encryptor.dk.encrypt());
             let tag = cipher
-                .encrypt_inout_detached(&encryptor.header.nonce(), AAD, payload)
+                .encrypt_inout_detached(&encryptor.header.nonce(), AAD, payload.into())
                 .unwrap();
             buf[(encryptor.out_len() - TAG_SIZE)..].copy_from_slice(&tag);
         };
