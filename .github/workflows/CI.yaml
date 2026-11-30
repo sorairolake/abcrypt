@@ -125,7 +125,7 @@ jobs:
       - name: Run tests (`serde` feature with no default features)
         run: cargo test -p abcrypt --target ${{ matrix.target }} --no-default-features -F serde
       - name: Check if the header file is up-to-date
-        run: git diff --exit-code
+        run: git diff --exit-code -- crates/capi/include/abcrypt.h
 
   wasm-check:
     name: Check Wasm bindings
