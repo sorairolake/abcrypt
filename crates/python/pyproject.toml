@@ -27,7 +27,7 @@ Issues = "https://github.com/sorairolake/abcrypt/issues"
 Repository = "https://github.com/sorairolake/abcrypt"
 
 [dependency-groups]
-dev = ["pytest~=9.2.0", "ruff~=0.17.5", "ty~=0.0.108"]
+dev = ["pytest~=9.2.0", "ruff~=0.17.6", "ty~=0.0.108"]
 
 [build-system]
 requires = ["maturin~=1.16"]
