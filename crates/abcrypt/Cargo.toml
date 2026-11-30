@@ -47,7 +47,7 @@ default-features = false
 features = ["getrandom"]
 
 [dependencies.rand]
-version = "0.8.6"
+version = "0.10.4"
 default-features = false
 features = ["getrandom", "std_rng"]
 
