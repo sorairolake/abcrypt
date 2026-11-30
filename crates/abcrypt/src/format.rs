@@ -14,7 +14,7 @@ use blake2::{
 use chacha20poly1305::{
     AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce,
 };
-use rand::{Rng, SeedableRng, rngs::StdRng};
+use rand::{RngExt, rngs::StdRng};
 
 use crate::{
     Error, Params, Result,
@@ -134,7 +134,10 @@ impl Header {
         let argon2_type = argon2_type.into();
         let argon2_version = argon2_version.into();
         let params = params.into();
-        let salt = StdRng::from_entropy().r#gen();
+        let salt = {
+            let mut rng: StdRng = rand::make_rng();
+            rng.random()
+        };
         let nonce = XChaCha20Poly1305::generate_nonce(StdRng::from_entropy());
         let mac = Blake2bMac512Output::default();
         Self {
