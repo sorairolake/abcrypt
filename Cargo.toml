@@ -13,7 +13,7 @@ homepage = "https://sorairolake.github.io/abcrypt/"
 repository = "https://github.com/sorairolake/abcrypt"
 
 [workspace.dependencies]
-anyhow = "1.0.102"
+anyhow = "1.0.105"
 clap = { version = "4.6.1", features = ["derive"] }
 
 [workspace.dependencies.dialoguer]
