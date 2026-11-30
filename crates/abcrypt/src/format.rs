@@ -9,7 +9,7 @@ use core::mem;
 use argon2::Algorithm;
 use blake2::{
     Blake2bMac512,
-    digest::{self, Mac, Output, OutputSizeUser, typenum::Unsigned},
+    digest::{self, KeyInit, Mac, Output, OutputSizeUser, typenum::Unsigned},
 };
 use chacha20poly1305::{
     AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce, aead::Generate,
@@ -174,7 +174,7 @@ impl Header {
             .map(Params::from)
             .map_err(Error::InvalidArgon2Params)?;
         let salt = data[28..60].try_into().unwrap();
-        let nonce = *XNonce::from_slice(&data[60..84]);
+        let nonce = XNonce::try_from(&data[60..84]).unwrap();
         let mac = Blake2bMac512Output::default();
         Ok(Self {
             magic_number,
