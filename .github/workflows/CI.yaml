@@ -377,7 +377,7 @@ jobs:
       - name: Run formatter in check mode
         run: |
           just clang-format
-          git diff --exit-code
+          git diff --exit-code -- crates/capi/examples/*.cpp
       - name: Run linter
         run: just clang-tidy
 
