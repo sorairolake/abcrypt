@@ -129,7 +129,7 @@ impl<'c> Decryptor<'c> {
             cipher.decrypt_inout_detached(
                 &decryptor.header.nonce(),
                 AAD,
-                buf,
+                buf.into(),
                 &decryptor.tag,
             )?;
             Ok(())
