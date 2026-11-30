@@ -8,7 +8,7 @@
 use alloc::vec::Vec;
 
 use argon2::Argon2;
-use chacha20poly1305::{AeadInPlace, KeyInit, Tag, XChaCha20Poly1305};
+use chacha20poly1305::{AeadInOut, KeyInit, Tag, XChaCha20Poly1305};
 
 use crate::{
     AAD, Error, HEADER_SIZE, Result, TAG_SIZE,
@@ -25,6 +25,7 @@ pub struct Decryptor<'c> {
 }
 
 impl<'c> Decryptor<'c> {
+    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Decryptor`.
     ///
     /// # Errors
@@ -82,10 +83,10 @@ impl<'c> Decryptor<'c> {
             }
             let dk = DerivedKey::new(dk);
 
-            header.verify_mac(&dk.mac(), ciphertext[84..HEADER_SIZE].into())?;
+            header.verify_mac(&dk.mac(), ciphertext[84..HEADER_SIZE].try_into().unwrap())?;
             let (ciphertext, tag) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
-            let tag = *Tag::from_slice(tag);
+            let tag = Tag::try_from(tag).unwrap();
             Ok(Self {
                 header,
                 dk,
@@ -126,10 +127,10 @@ impl<'c> Decryptor<'c> {
             buf.copy_from_slice(decryptor.ciphertext);
 
             let cipher = XChaCha20Poly1305::new(&decryptor.dk.encrypt());
-            cipher.decrypt_in_place_detached(
+            cipher.decrypt_inout_detached(
                 &decryptor.header.nonce(),
                 AAD,
-                buf,
+                buf.into(),
                 &decryptor.tag,
             )?;
             Ok(())

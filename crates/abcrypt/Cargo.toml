@@ -23,7 +23,7 @@ all-features = true
 default = ["std"]
 alloc = ["argon2/alloc"]
 serde = ["dep:serde"]
-std = ["alloc", "argon2/std", "blake2/std", "chacha20poly1305/std"]
+std = ["alloc"]
 
 [[example]]
 name = "decrypt"
@@ -38,18 +38,18 @@ name = "info"
 required-features = ["serde", "std"]
 
 [dependencies]
-argon2 = { version = "0.5.3", default-features = false }
-blake2 = { version = "0.10.6", default-features = false }
+argon2 = { version = "0.6.0", default-features = false }
+blake2 = { version = "0.11.0", default-features = false }
 
 [dependencies.chacha20poly1305]
-version = "0.10.1"
+version = "0.11.0"
 default-features = false
 features = ["getrandom"]
 
 [dependencies.rand]
-version = "0.8.6"
+version = "0.10.4"
 default-features = false
-features = ["getrandom", "std_rng"]
+features = ["std_rng", "sys_rng"]
 
 [dependencies.serde]
 version = "1.0.229"

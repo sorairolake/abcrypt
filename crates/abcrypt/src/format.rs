@@ -9,12 +9,12 @@ use core::mem;
 use argon2::Algorithm;
 use blake2::{
     Blake2bMac512,
-    digest::{self, Mac, Output, OutputSizeUser, typenum::Unsigned},
+    digest::{self, KeyInit, Mac, Output, OutputSizeUser, typenum::Unsigned},
 };
 use chacha20poly1305::{
-    AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce,
+    AeadCore, Key as XChaCha20Poly1305Key, KeySizeUser, XChaCha20Poly1305, XNonce, aead::Generate,
 };
-use rand::{Rng, SeedableRng, rngs::StdRng};
+use rand::{RngExt, rngs::StdRng};
 
 use crate::{
     Error, Params, Result,
@@ -134,8 +134,8 @@ impl Header {
         let argon2_type = argon2_type.into();
         let argon2_version = argon2_version.into();
         let params = params.into();
-        let salt = StdRng::from_entropy().r#gen();
-        let nonce = XChaCha20Poly1305::generate_nonce(StdRng::from_entropy());
+        let salt = rand::make_rng::<StdRng>().random();
+        let nonce = XNonce::generate();
         let mac = Blake2bMac512Output::default();
         Self {
             magic_number,
@@ -171,7 +171,7 @@ impl Header {
             .map(Params::from)
             .map_err(Error::InvalidArgon2Params)?;
         let salt = data[28..60].try_into().unwrap();
-        let nonce = *XNonce::from_slice(&data[60..84]);
+        let nonce = XNonce::try_from(&data[60..84]).unwrap();
         let mac = Blake2bMac512Output::default();
         Ok(Self {
             magic_number,
@@ -257,8 +257,8 @@ impl DerivedKey {
 
     /// Creates a new `DerivedKey`.
     pub fn new(dk: [u8; Self::SIZE]) -> Self {
-        let encrypt = *XChaCha20Poly1305Key::from_slice(&dk[..32]);
-        let mac = *Blake2bMac512Key::from_slice(&dk[32..]);
+        let encrypt = XChaCha20Poly1305Key::try_from(&dk[..32]).unwrap();
+        let mac = Blake2bMac512Key::try_from(&dk[32..]).unwrap();
         Self { encrypt, mac }
     }
 

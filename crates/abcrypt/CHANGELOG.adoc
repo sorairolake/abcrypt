@@ -23,6 +23,9 @@ project adheres to https://semver.org/[Semantic Versioning].
   ({pull-request-url}/974[#974])
 * Change to consume instances when encrypting and decrypting
   ({pull-request-url}/974[#974])
+* Update `argon2` to 0.6.0 ({pull-request-url}/1247[#1247])
+* Update `blake2` to 0.11.0 ({pull-request-url}/1247[#1247])
+* Update `chacha20poly1305` to 0.11.0 ({pull-request-url}/1247[#1247])
 
 == {compare-url}/abcrypt-v0.4.0\...abcrypt-v0.5.0[0.5.0] - 2025-07-28
 

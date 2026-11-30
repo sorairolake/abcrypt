@@ -8,7 +8,7 @@
 use alloc::vec::Vec;
 
 use argon2::{Algorithm, Argon2, Params, Version};
-use chacha20poly1305::{AeadInPlace, KeyInit, XChaCha20Poly1305};
+use chacha20poly1305::{AeadInOut, KeyInit, XChaCha20Poly1305};
 
 use crate::{
     AAD, Error, HEADER_SIZE, Result, TAG_SIZE,
@@ -198,7 +198,7 @@ impl<'m> Encryptor<'m> {
 
             let cipher = XChaCha20Poly1305::new(&encryptor.dk.encrypt());
             let tag = cipher
-                .encrypt_in_place_detached(&encryptor.header.nonce(), AAD, payload)
+                .encrypt_inout_detached(&encryptor.header.nonce(), AAD, payload.into())
                 .unwrap();
             buf[(encryptor.out_len() - TAG_SIZE)..].copy_from_slice(&tag);
         };
