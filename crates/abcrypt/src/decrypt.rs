@@ -126,7 +126,7 @@ impl<'c> Decryptor<'c> {
             buf.copy_from_slice(decryptor.ciphertext);
 
             let cipher = XChaCha20Poly1305::new(&decryptor.dk.encrypt());
-            cipher.decrypt_in_place_detached(
+            cipher.decrypt_inout_detached(
                 &decryptor.header.nonce(),
                 AAD,
                 buf,
