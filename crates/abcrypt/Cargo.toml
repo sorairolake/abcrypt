@@ -38,7 +38,7 @@ name = "info"
 required-features = ["serde", "std"]
 
 [dependencies]
-argon2 = { version = "0.5.3", default-features = false }
+argon2 = { version = "0.6.0", default-features = false }
 blake2 = { version = "0.10.6", default-features = false }
 
 [dependencies.chacha20poly1305]
