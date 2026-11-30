@@ -8,7 +8,7 @@
 use alloc::vec::Vec;
 
 use argon2::Argon2;
-use chacha20poly1305::{AeadInPlace, KeyInit, Tag, XChaCha20Poly1305};
+use chacha20poly1305::{AeadInOut, KeyInit, Tag, XChaCha20Poly1305};
 
 use crate::{
     AAD, Error, HEADER_SIZE, Result, TAG_SIZE,
