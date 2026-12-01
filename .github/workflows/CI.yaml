@@ -368,6 +368,10 @@ jobs:
         run: |
           pip install meson ninja
           meson -v
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install libcli11-dev
       - name: Setup just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
       - name: Cache build artifacts
