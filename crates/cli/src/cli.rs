@@ -377,7 +377,7 @@ impl FromStr for MemoryCost {
         } else {
             Err(anyhow!(
                 "{:.0} is not in {}..={}",
-                byte.into().get_adjusted_unit(Unit::KiB),
+                Byte::from(byte).get_adjusted_unit(Unit::KiB),
                 Self::MIN,
                 Self::MAX
             ))
