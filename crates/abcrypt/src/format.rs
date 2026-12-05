@@ -171,7 +171,7 @@ impl Header {
             .map(Params::from)
             .map_err(Error::InvalidArgon2Params)?;
         let salt = data[28..60].try_into().unwrap();
-        let nonce = &data[60..84].try_into().unwrap();
+        let nonce = data[60..84].try_into().unwrap();
         let mac = Blake2bMac512Output::default();
         Ok(Self {
             magic_number,
@@ -257,8 +257,8 @@ impl DerivedKey {
 
     /// Creates a new `DerivedKey`.
     pub fn new(dk: [u8; Self::SIZE]) -> Self {
-        let encrypt = &dk[..32].try_into().unwrap();
-        let mac = &dk[32..].try_into().unwrap();
+        let encrypt = dk[..32].try_into().unwrap();
+        let mac = dk[32..].try_into().unwrap();
         Self { encrypt, mac }
     }
 
