@@ -288,7 +288,7 @@ mod tests {
     #[test]
     fn invalid_magic_number() {
         let mut ciphertext: [u8; TEST_DATA_ENC.len()] = TEST_DATA_ENC.try_into().unwrap();
-        ciphertext[0] = u32::from('b').try_into().unwrap();
+        ciphertext[0] = b'b';
         let mut passphrase: [u8; PASSPHRASE.len()] = PASSPHRASE.as_bytes().try_into().unwrap();
         let mut plaintext = [u8::default(); TEST_DATA.len()];
         assert_ne!(plaintext, TEST_DATA);
