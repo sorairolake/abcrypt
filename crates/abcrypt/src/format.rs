@@ -158,7 +158,7 @@ impl Header {
         let Some(magic_number) = Some(Self::MAGIC_NUMBER).filter(|mn| &data[..7] == mn) else {
             return Err(Error::InvalidMagicNumber);
         };
-        let version = data[7].try_into()?;
+        let version = Version::try_from(data[7])?;
         if version != Version::V1 {
             return Err(Error::UnsupportedVersion(version.into()));
         }
