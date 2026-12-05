@@ -20,21 +20,21 @@ mod tests {
 
     #[test]
     fn remove_lf() {
-        let mut string = String::from("Hello, world!\n");
+        let mut string = "Hello, world!\n".into();
         string.remove_newline();
         assert_eq!(string, "Hello, world!");
     }
 
     #[test]
     fn remove_cr_lf() {
-        let mut string = String::from("Hello, world!\r\n");
+        let mut string = "Hello, world!\r\n".into();
         string.remove_newline();
         assert_eq!(string, "Hello, world!");
     }
 
     #[test]
     fn remove_cr() {
-        let mut string = String::from("Hello, world!\r");
+        let mut string = "Hello, world!\r".into();
         string.remove_newline();
         assert_eq!(string, "Hello, world!");
     }
