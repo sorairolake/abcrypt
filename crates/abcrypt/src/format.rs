@@ -206,8 +206,8 @@ impl Header {
         let mut header = [u8::default(); Self::SIZE];
         header[..7].copy_from_slice(&self.magic_number);
         header[7] = self.version.into();
-        header[8..12].copy_from_slice(&u32::from(self.argon2_type).to_le_bytes());
-        header[12..16].copy_from_slice(&u32::from(self.argon2_version).to_le_bytes());
+        header[8..12].copy_from_slice(&self.argon2_type.into().to_le_bytes());
+        header[12..16].copy_from_slice(&self.argon2_version.into().to_le_bytes());
         header[16..20].copy_from_slice(&self.params.memory_cost().to_le_bytes());
         header[20..24].copy_from_slice(&self.params.time_cost().to_le_bytes());
         header[24..28].copy_from_slice(&self.params.parallelism().to_le_bytes());
