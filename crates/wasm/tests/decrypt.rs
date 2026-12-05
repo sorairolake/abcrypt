@@ -90,7 +90,7 @@ fn invalid_input_length() {
 #[wasm_bindgen_test]
 fn invalid_magic_number() {
     let mut data: [u8; TEST_DATA_ENC.len()] = TEST_DATA_ENC.try_into().unwrap();
-    data[0] = 'b'.try_into().unwrap();
+    data[0] = b'b';
     let result = abcrypt_wasm::decrypt(&data, PASSPHRASE);
     assert!(result.is_err());
 }
