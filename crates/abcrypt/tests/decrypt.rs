@@ -117,7 +117,7 @@ fn invalid_input_length() {
 #[test]
 fn invalid_magic_number() {
     let mut data: [u8; TEST_DATA_ENC.len()] = TEST_DATA_ENC.try_into().unwrap();
-    data[0] = u32::from('b').try_into().unwrap();
+    data[0] = 'b'.try_into().unwrap();
     let err = Decryptor::new(&data, PASSPHRASE).unwrap_err();
     assert_eq!(err, Error::InvalidMagicNumber);
 }
