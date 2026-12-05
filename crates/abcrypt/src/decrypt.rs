@@ -86,7 +86,7 @@ impl<'c> Decryptor<'c> {
             header.verify_mac(&dk.mac(), ciphertext[84..HEADER_SIZE].try_into().unwrap())?;
             let (ciphertext, tag) =
                 ciphertext[HEADER_SIZE..].split_at(ciphertext.len() - HEADER_SIZE - TAG_SIZE);
-            let tag = Tag::try_from(tag).unwrap();
+            let tag = tag.try_into().unwrap();
             Ok(Self {
                 header,
                 dk,
