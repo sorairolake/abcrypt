@@ -13,7 +13,7 @@ mod params;
 
 use std::borrow::Cow;
 
-use abcrypt::argon2::{self, Algorithm, Version};
+use abcrypt::argon2::{self, Algorithm};
 use pyo3::{
     Bound, PyResult, exceptions::PyValueError, prelude::PyModuleMethods, pyclass, pyfunction,
     pymethods, pymodule, types::PyModule, wrap_pyfunction,
@@ -108,8 +108,9 @@ pub fn encrypt_with_context<'a>(
         t => Err(abcrypt::Error::InvalidArgon2Type(t)),
     }
     .map_err(Error::from)?;
-    let argon2_version =
-        Version::try_from(argon2_version).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let argon2_version = argon2_version
+        .try_into()
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
     let params = argon2::Params::new(memory_cost, time_cost, parallelism, None)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
     let ciphertext =
