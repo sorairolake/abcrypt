@@ -40,12 +40,12 @@ impl Argon2 {
     /// assert!(Argon2::new(ciphertext).is_ok());
     /// ```
     pub fn new(ciphertext: impl AsRef<[u8]>) -> Result<Self> {
-        let inner = |ciphertext: &[u8]| -> Result<Self> {
+        fn inner(ciphertext: &[u8]) -> Result<Self> {
             let header = Header::parse(ciphertext)?;
             let variant = header.argon2_type().into();
             let version = header.argon2_version().into();
             Ok(Self { variant, version })
-        };
+        }
         inner(ciphertext.as_ref())
     }
 
