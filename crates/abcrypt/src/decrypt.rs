@@ -123,7 +123,7 @@ impl<'c> Decryptor<'c> {
     /// assert_eq!(buf, *data);
     /// ```
     pub fn decrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) -> Result<()> {
-        fn inner<'c>(decryptor: Decryptor<'c>, buf: &mut [u8]) -> Result<()> {
+        fn inner(decryptor: &Decryptor<'_>, buf: &mut [u8]) -> Result<()> {
             buf.copy_from_slice(decryptor.ciphertext);
 
             let cipher = XChaCha20Poly1305::new(&decryptor.dk.encrypt());
