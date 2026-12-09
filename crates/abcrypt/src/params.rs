@@ -44,10 +44,10 @@ impl Params {
     /// assert!(Params::new(ciphertext).is_ok());
     /// ```
     pub fn new(ciphertext: impl AsRef<[u8]>) -> Result<Self> {
-        let inner = |ciphertext: &[u8]| -> Result<Self> {
+        fn inner(ciphertext: &[u8]) -> Result<Params> {
             let params = Header::parse(ciphertext).map(|h| h.params())?;
             Ok(params)
-        };
+        }
         inner(ciphertext.as_ref())
     }
 

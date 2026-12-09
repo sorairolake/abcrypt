@@ -116,12 +116,13 @@ impl<'m> Encryptor<'m> {
         argon2_version: Version,
         params: Params,
     ) -> Result<Self> {
-        let inner = |plaintext: &'m [u8],
-                     passphrase: &[u8],
-                     argon2_type: Algorithm,
-                     argon2_version: Version,
-                     params: Params|
-         -> Result<Self> {
+        fn inner<'m>(
+            plaintext: &'m [u8],
+            passphrase: &[u8],
+            argon2_type: Algorithm,
+            argon2_version: Version,
+            params: Params,
+        ) -> Result<Encryptor<'m>> {
             let mut header = Header::new(argon2_type, argon2_version, params);
 
             // The derived key size is 96 bytes. The first 256 bits are for
@@ -152,12 +153,12 @@ impl<'m> Encryptor<'m> {
             let dk = DerivedKey::new(dk);
 
             header.compute_mac(&dk.mac());
-            Ok(Self {
+            Ok(Encryptor {
                 header,
                 dk,
                 plaintext,
             })
-        };
+        }
         inner(
             plaintext.as_ref(),
             passphrase.as_ref(),
@@ -191,7 +192,7 @@ impl<'m> Encryptor<'m> {
     /// assert_ne!(buf.as_slice(), data);
     /// ```
     pub fn encrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) {
-        let inner = |encryptor: Self, buf: &mut [u8]| {
+        fn inner(encryptor: &Encryptor<'_>, buf: &mut [u8]) {
             buf[..HEADER_SIZE].copy_from_slice(&encryptor.header.as_bytes());
             let payload = &mut buf[HEADER_SIZE..(encryptor.out_len() - TAG_SIZE)];
             payload.copy_from_slice(encryptor.plaintext);
@@ -201,8 +202,8 @@ impl<'m> Encryptor<'m> {
                 .encrypt_inout_detached(&encryptor.header.nonce(), AAD, payload.into())
                 .unwrap();
             buf[(encryptor.out_len() - TAG_SIZE)..].copy_from_slice(&tag);
-        };
-        inner(self, buf.as_mut());
+        }
+        inner(&self, buf.as_mut());
     }
 
     /// Encrypts the plaintext and into a newly allocated [`Vec`].
