@@ -53,7 +53,7 @@ impl<'c> Decryptor<'c> {
     /// let cipher = Decryptor::new(&ciphertext, passphrase).unwrap();
     /// ```
     pub fn new(ciphertext: &'c impl AsRef<[u8]>, passphrase: impl AsRef<[u8]>) -> Result<Self> {
-        let inner = |ciphertext: &'c [u8], passphrase: &[u8]| -> Result<Self> {
+        fn inner(ciphertext: &'c [u8], passphrase: &[u8]) -> Result<Self> {
             let mut header = Header::parse(ciphertext)?;
 
             // The derived key size is 96 bytes. The first 256 bits are for
@@ -93,7 +93,7 @@ impl<'c> Decryptor<'c> {
                 ciphertext,
                 tag,
             })
-        };
+        }
         inner(ciphertext.as_ref(), passphrase.as_ref())
     }
 
@@ -123,7 +123,7 @@ impl<'c> Decryptor<'c> {
     /// assert_eq!(buf, *data);
     /// ```
     pub fn decrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) -> Result<()> {
-        let inner = |decryptor: Self, buf: &mut [u8]| -> Result<()> {
+        fn inner(decryptor: Self, buf: &mut [u8]) -> Result<()> {
             buf.copy_from_slice(decryptor.ciphertext);
 
             let cipher = XChaCha20Poly1305::new(&decryptor.dk.encrypt());
@@ -134,7 +134,7 @@ impl<'c> Decryptor<'c> {
                 &decryptor.tag,
             )?;
             Ok(())
-        };
+        }
         inner(self, buf.as_mut())
     }
 
