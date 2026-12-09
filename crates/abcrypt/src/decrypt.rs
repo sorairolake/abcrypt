@@ -134,7 +134,7 @@ impl<'c> Decryptor<'c> {
             )?;
             Ok(())
         }
-        inner(self, buf.as_mut())
+        inner(&self, buf.as_mut())
     }
 
     /// Decrypts the ciphertext and into a newly allocated [`Vec`].
