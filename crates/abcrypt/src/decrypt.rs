@@ -25,7 +25,6 @@ pub struct Decryptor<'c> {
 }
 
 impl<'c> Decryptor<'c> {
-    #[expect(clippy::missing_panics_doc)]
     /// Creates a new `Decryptor`.
     ///
     /// # Errors
