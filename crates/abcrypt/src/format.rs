@@ -4,8 +4,6 @@
 
 //! Specifications of the abcrypt encrypted data format.
 
-use core::mem;
-
 use argon2::Algorithm;
 use blake2::{
     Blake2bMac512,
@@ -114,12 +112,12 @@ impl Header {
     const MAGIC_NUMBER: MagicNumber = *b"abcrypt";
 
     /// The number of bytes of the header.
-    const SIZE: usize = mem::size_of::<MagicNumber>()
-        + mem::size_of::<Version>()
-        + mem::size_of::<Variant>()
-        + mem::size_of::<argon2_context::Version>()
-        + mem::size_of::<Params>()
-        + mem::size_of::<Salt>()
+    const SIZE: usize = size_of::<MagicNumber>()
+        + size_of::<Version>()
+        + size_of::<Variant>()
+        + size_of::<argon2_context::Version>()
+        + size_of::<Params>()
+        + size_of::<Salt>()
         + <XChaCha20Poly1305 as AeadCore>::NonceSize::USIZE
         + <Blake2bMac512 as OutputSizeUser>::OutputSize::USIZE;
 
@@ -297,7 +295,7 @@ mod tests {
 
     #[test]
     fn size_of_version() {
-        assert_eq!(mem::size_of::<Version>(), mem::size_of::<u8>());
+        assert_eq!(size_of::<Version>(), size_of::<u8>());
     }
 
     #[test]
