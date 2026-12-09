@@ -203,7 +203,7 @@ impl<'m> Encryptor<'m> {
                 .unwrap();
             buf[(encryptor.out_len() - TAG_SIZE)..].copy_from_slice(&tag);
         }
-        inner(self, buf.as_mut());
+        inner(&self, buf.as_mut());
     }
 
     /// Encrypts the plaintext and into a newly allocated [`Vec`].
