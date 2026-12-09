@@ -192,7 +192,7 @@ impl<'m> Encryptor<'m> {
     /// assert_ne!(buf.as_slice(), data);
     /// ```
     pub fn encrypt<B: AsMut<[u8]> + ?Sized>(self, buf: &mut B) {
-        fn inner<'m>(encryptor: Encryptor<'m>, buf: &mut [u8]) {
+        fn inner(encryptor: &Encryptor<'_>, buf: &mut [u8]) {
             buf[..HEADER_SIZE].copy_from_slice(&encryptor.header.as_bytes());
             let payload = &mut buf[HEADER_SIZE..(encryptor.out_len() - TAG_SIZE)];
             payload.copy_from_slice(encryptor.plaintext);
