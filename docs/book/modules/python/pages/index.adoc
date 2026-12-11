@@ -5,7 +5,7 @@
 = Python Bindings for abcrypt
 :project-url: https://github.com/sorairolake/abcrypt
 :shields-url: https://img.shields.io
-:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/CI.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
+:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/ci.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
 :ci-url: {project-url}/actions?query=branch%3Adevelop+workflow%3ACI++
 :pypi-version-badge: {shields-url}/pypi/v/abcrypt-py?style=for-the-badge&logo=pypi
 :pypi-version-url: https://pypi.org/project/abcrypt-py/

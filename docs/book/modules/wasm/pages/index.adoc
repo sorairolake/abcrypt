@@ -5,7 +5,7 @@
 = Wasm Bindings for abcrypt
 :project-url: https://github.com/sorairolake/abcrypt
 :shields-url: https://img.shields.io
-:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/CI.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
+:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/ci.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
 :ci-url: {project-url}/actions?query=branch%3Adevelop+workflow%3ACI++
 :npm-version-badge: {shields-url}/npm/v/%40sorairolake%2Fabcrypt-wasm?style=for-the-badge&logo=npm
 :npm-version-url: https://www.npmjs.com/package/@sorairolake/abcrypt-wasm

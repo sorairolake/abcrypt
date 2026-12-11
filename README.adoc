@@ -11,7 +11,7 @@
 :npm-package: {npm-url}/package
 :pypi-url: https://pypi.org
 :pypi-project: {pypi-url}/project
-:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/CI.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
+:ci-badge: {shields-url}/github/actions/workflow/status/sorairolake/abcrypt/ci.yaml?branch=develop&style=for-the-badge&logo=github&label=CI
 :ci-url: {project-url}/actions?query=branch%3Adevelop+workflow%3ACI++
 :abcrypt-repo-url: {project-url}/tree/develop/crates/abcrypt
 :abcrypt-badge: {shields-url}/crates/v/abcrypt?style=for-the-badge&logo=rust
