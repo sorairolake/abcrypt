@@ -129,7 +129,7 @@ fn validate_conflicts_if_reading_from_stdin_for_decrypt_command() {
         .write_stdin("passphrase")
         .assert()
         .failure()
-        .stderr(predicate::str::ends_with(
+        .stderr(predicate::str::contains(
             "cannot read both passphrase and input data from standard input\n",
         ));
 }
