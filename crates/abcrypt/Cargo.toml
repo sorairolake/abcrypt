@@ -52,7 +52,7 @@ default-features = false
 features = ["std_rng", "sys_rng"]
 
 [dependencies.serde]
-version = "1.0.229"
+version = "1.0.230"
 default-features = false
 features = ["derive"]
 optional = true
