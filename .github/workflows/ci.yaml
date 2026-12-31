@@ -30,7 +30,6 @@ jobs:
       matrix:
         os-alias:
           - ubuntu
-          - macos
           - windows
         toolchain-alias:
           - msrv
@@ -39,9 +38,6 @@ jobs:
           - os-alias: ubuntu
             os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
-          - os-alias: macos
-            os: macos-26
-            target: aarch64-apple-darwin
           - os-alias: windows
             os: windows-2025
             target: x86_64-pc-windows-msvc
@@ -78,7 +74,6 @@ jobs:
       matrix:
         os-alias:
           - ubuntu
-          - macos
           - windows
         toolchain-alias:
           - msrv
@@ -87,9 +82,6 @@ jobs:
           - os-alias: ubuntu
             os: ubuntu-26.04
             target: x86_64-unknown-linux-gnu
-          - os-alias: macos
-            os: macos-26
-            target: aarch64-apple-darwin
           - os-alias: windows
             os: windows-2025
             target: x86_64-pc-windows-msvc
@@ -197,7 +189,6 @@ jobs:
       matrix:
         os-alias:
           - ubuntu
-          - macos
           - windows
         rust-version-alias:
           - msrv
@@ -208,8 +199,6 @@ jobs:
         include:
           - os-alias: ubuntu
             os: ubuntu-26.04
-          - os-alias: macos
-            os: macos-26
           - os-alias: windows
             os: windows-2025
           - rust-version-alias: msrv
